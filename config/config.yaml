@@ -1,0 +1,93 @@
+# YOLO Road Work Detection Configuration
+
+model:
+  # Model type: yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  type: "yolov8n"
+  # Path to custom trained model (if available)
+  custom_weights: null
+  # Confidence threshold for detections
+  confidence_threshold: 0.25
+  # IoU threshold for NMS
+  iou_threshold: 0.45
+  # Device: 'cpu', 'cuda', 'cuda:0', 'mps'
+  device: "cpu"
+  # Image size for inference
+  img_size: 640
+
+detection:
+  # Road work related classes to detect
+  # Standard COCO classes: person, bicycle, car, motorcycle, bus, truck, traffic light, stop sign
+  target_classes:
+    - "person"
+    - "truck"
+    - "car"
+    - "traffic light"
+    - "stop sign"
+
+  # Road work indicators
+  roadwork_keywords:
+    - "construction"
+    - "barrier"
+    - "cone"
+    - "worker"
+    - "vest"
+    - "helmet"
+    - "equipment"
+
+context:
+  # Enable context injection
+  enabled: true
+
+  # Temporal context
+  temporal:
+    enabled: true
+    # Time ranges when road work is more likely (24-hour format)
+    high_probability_hours:
+      - [6, 10]   # Morning
+      - [14, 18]  # Afternoon
+    low_probability_hours:
+      - [22, 6]   # Night
+
+  # Spatial context
+  spatial:
+    enabled: true
+    # Geographic zones (can be defined by coordinates)
+    construction_zones: []
+
+  # Environmental context
+  environmental:
+    enabled: true
+    # Weather conditions that affect detection
+    weather_api_key: null
+    # Lighting conditions adjustment
+    low_light_threshold: 50
+
+  # Historical context
+  historical:
+    enabled: true
+    # Keep track of detections over time
+    memory_size: 100
+    # Confidence boost for repeated detections
+    repeat_detection_boost: 0.1
+
+output:
+  # Save annotated images
+  save_images: true
+  # Save detection results as JSON
+  save_json: true
+  # Output directory
+  output_dir: "data/output"
+  # Draw bounding boxes
+  draw_boxes: true
+  # Draw labels
+  draw_labels: true
+  # Draw confidence scores
+  draw_confidence: true
+
+processing:
+  # Batch size for processing multiple images
+  batch_size: 1
+  # Video processing frame skip (process every Nth frame)
+  frame_skip: 1
+  # Maximum frames to process (0 for all)
+  max_frames: 0
